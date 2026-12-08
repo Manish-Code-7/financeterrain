@@ -1,0 +1,223 @@
+// Finance Terrain — database schema. See PLAN.md §7.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────── Admin users ─────────
+
+enum Role {
+  OWNER
+  EDITOR
+  DEVELOPER
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(EDITOR)
+  createdAt    DateTime @default(now())
+  posts        Post[]
+}
+
+// ───────── Content ─────────
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model Post {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  title       String
+  excerpt     String     @default("")
+  category    String     @default("SBL")
+  content     Json // TipTap document
+  html        String     @default("") // rendered from content on save
+  coverUrl    String?
+  status      PostStatus @default(DRAFT)
+  publishedAt DateTime?
+  seoTitle    String?
+  seoDesc     String?
+  noindex     Boolean    @default(false)
+  authorId    String?
+  author      User?      @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([status, publishedAt])
+}
+
+model Course {
+  id               String            @id @default(cuid())
+  slug             String            @unique
+  paper            String // SBL | SBR | APM | Mock
+  title            String
+  summary          String
+  duration         String
+  format           String
+  price            Int? // rupees; null = "Enquire for fees"
+  sittings         String[]
+  includes         String[]
+  structure        Json // [{title, body}]
+  faqs             Json // [{q, a}]
+  popular          Boolean           @default(false)
+  published        Boolean           @default(true)
+  sortOrder        Int               @default(0)
+  installmentPlans InstallmentPlan[]
+  leads            Lead[]
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+}
+
+model InstallmentPlan {
+  id       String  @id @default(cuid())
+  courseId String
+  course   Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  name     String
+  parts    Json // [{amount, dueAfterDays}]
+  active   Boolean @default(true)
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  paper     String
+  sitting   String?
+  mark      Int?
+  quote     String
+  photoUrl  String?
+  featured  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Setting {
+  key   String @id
+  value Json
+}
+
+// ───────── Leads & attribution ─────────
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  INTERESTED
+  PAID
+  LOST
+}
+
+model Lead {
+  id       String     @id @default(cuid())
+  name     String
+  phone    String
+  email    String?
+  courseId String?
+  course   Course?    @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  message  String?
+  status   LeadStatus @default(NEW)
+  notes    String?
+  page     String? // page the form was submitted from
+
+  firstUtmSource   String?
+  firstUtmMedium   String?
+  firstUtmCampaign String?
+  firstUtmContent  String?
+  firstUtmTerm     String?
+  lastUtmSource    String?
+  lastUtmMedium    String?
+  lastUtmCampaign  String?
+  lastUtmContent   String?
+  lastUtmTerm      String?
+  fbclid           String?
+  fbc              String?
+  fbp              String?
+  gclid            String?
+  landingPage      String?
+  referrer         String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdAt])
+  @@index([status])
+  @@index([lastUtmCampaign])
+}
+
+model ShortLink {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  destination String // path on this site, e.g. /courses/sbl-full-course
+  utmSource   String
+  utmMedium   String
+  utmCampaign String
+  utmContent  String?
+  utmTerm     String?
+  clicks      Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+// ───────── Payments (Phase 5) ─────────
+
+enum PayStatus {
+  CREATED
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model Enrollment {
+  id           String        @id @default(cuid())
+  leadId       String
+  courseId     String
+  planId       String?
+  total        Int
+  sitting      String?
+  status       String        @default("ACTIVE")
+  installments Installment[]
+  createdAt    DateTime      @default(now())
+}
+
+model Installment {
+  id                String     @id @default(cuid())
+  enrollmentId      String
+  enrollment        Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  seq               Int
+  amount            Int
+  dueDate           DateTime
+  status            PayStatus  @default(CREATED)
+  razorpayOrderId   String?    @unique
+  razorpayLinkId    String?    @unique
+  razorpayPaymentId String?
+  paidAt            DateTime?
+}
+
+model Coupon {
+  id        String    @id @default(cuid())
+  code      String    @unique
+  type      String // PERCENT | FIXED
+  value     Int
+  courseIds String[]
+  expiresAt DateTime?
+  maxUses   Int?
+  used      Int       @default(0)
+  active    Boolean   @default(true)
+}
+
+model EventLog {
+  id         String   @id @default(cuid())
+  eventName  String
+  eventId    String
+  leadId     String?
+  sentToMeta Boolean  @default(false)
+  response   Json?
+  createdAt  DateTime @default(now())
+}

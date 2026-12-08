@@ -1,0 +1,15 @@
+# Local development database only. Production uses Neon (set DATABASE_URL in Vercel).
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: financeterrain-db
+    environment:
+      POSTGRES_USER: ft
+      POSTGRES_PASSWORD: ft_local_dev
+      POSTGRES_DB: financeterrain
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - ft-db:/var/lib/postgresql/data
+volumes:
+  ft-db:
