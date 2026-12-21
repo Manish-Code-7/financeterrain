@@ -1,43 +1,43 @@
 import Link from "next/link";
 import { whatsappLink } from "@/lib/site";
 import { getCourses, getPosts, getSite, getTestimonials } from "@/lib/data";
-import { CourseCard, PriceLabel, TestimonialCard } from "@/components/cards";
+import { PricingCard, TestimonialCard } from "@/components/cards";
 import { HeroVisual } from "@/components/hero-visual";
+import { SocialsSection } from "@/components/socials-section";
 import { ButtonLink, Container, Eyebrow, Section, SectionHeading, buttonClass } from "@/components/ui";
 
 const stats = [
-  { value: "1:1", label: "Zoom review of every mock" },
-  { value: "24/7", label: "WhatsApp doubt support" },
-  { value: "10+", label: "Marked questions per course" },
-  { value: "3", label: "Papers: SBL · SBR · APM" },
+  { value: "10+", label: "Universities taught in Bengaluru" },
+  { value: "10–80", label: "Students per batch" },
+  { value: "1:1", label: "Zoom review of your mock" },
+  { value: "₹2,000", label: "SBL mocks start at" },
 ];
 
 const reasons = [
-  { title: "SBL specialist", body: "Focused on the professional-level papers, with SBL at the centre of everything.", icon: "target" },
+  { title: "Knows where students slip", body: "Having been through the student phase, Dileep knows exactly where marks are lost, and how to win them back.", icon: "target" },
+  { title: "Built around the pre-seen", body: "Pre-seen analysis classes and mocks based on the actual pre-seen, so exam day feels familiar.", icon: "spark" },
   { title: "Answer-writing first", body: "Knowledge isn't enough. Learn to apply it in writing the way the examiner wants.", icon: "pen" },
-  { title: "1:1 mock reviews", body: "Every mock is marked in detail, then reviewed with you over Zoom.", icon: "video" },
-  { title: "24/7 WhatsApp", body: "Stuck at midnight? Send your doubt and get a quick, personal reply.", icon: "chat" },
-  { title: "Real examples", body: "Concepts explained with pictures and business cases you'll remember.", icon: "spark" },
-  { title: "Pay in instalments", body: "Pay in full or split the fee. Whatever works for you.", icon: "card" },
+  { title: "1:1 mock reviews", body: "Every mock is marked in detail, then reviewed with you live over Zoom.", icon: "video" },
+  { title: "WhatsApp doubts", body: "Stuck on a question? Send it on WhatsApp and get a quick, personal reply.", icon: "chat" },
+  { title: "Pay your way", body: "Full course, question practice or just the mocks. Pick what you need.", icon: "card" },
 ] as const;
 
 const steps = [
-  { title: "Learn the concepts", body: "Short, picture-based videos on the learning platform. Study at your own pace." },
-  { title: "Watch questions solved", body: "See how Dileep plans, structures and times a real exam answer." },
-  { title: "Write & get marked", body: "Attempt homework questions. Get detailed written feedback on each one." },
-  { title: "Mock + 1:1 review", body: "Sit full mocks under exam conditions and go through every mark together." },
+  { title: "Lectures", body: "Learn every SBL concept with examples, live and recorded so you can revisit any topic." },
+  { title: "Homework & past papers", body: "Write real exam answers and get detailed feedback on each one." },
+  { title: "Pre-seen analysis", body: "Break down the pre-seen in a live class so nothing in the exam surprises you." },
+  { title: "Mocks + 1:1 review", body: "Sit mocks based on the pre-seen and go through every mark together on Zoom." },
 ];
 
 const faqs = [
-  { q: "Who are the courses for?", a: "ACCA students preparing for SBL, SBR or APM, whether it's your first attempt or a resit." },
-  { q: "Are classes live or recorded?", a: "Both. Concept lessons are recorded so you can study any time, with live and 1:1 sessions for question practice and mock reviews." },
-  { q: "Can I pay in instalments?", a: "Yes. Choose an instalment plan when you enrol and pay the rest through secure Razorpay links on set dates." },
-  { q: "Can I just get my mock marked?", a: "Yes. Mock and past paper evaluation is available on its own, with a 1:1 review call." },
+  { q: "Which course should I choose?", a: "New to SBL or want everything covered: the Full Course. Know the concepts but need answer practice: Question Practice. Just want exam-style practice before the sitting: SBL Mocks." },
+  { q: "Are classes live or recorded?", a: "The Full Course is live and recorded, so you can rewatch any session. Question practice, the pre-seen class and mock reviews are live." },
+  { q: "Can I just take the mocks?", a: "Yes. SBL Mocks (₹2,000) include a live pre-seen analysis class, 2 mocks based on it and a 1:1 Zoom review with detailed feedback." },
+  { q: "How do I enrol?", a: "Send an enquiry or message Dileep on WhatsApp. You'll get the next batch dates and payment details." },
 ];
 
 export default async function HomePage() {
   const [site, courses, testimonials, posts] = await Promise.all([getSite(), getCourses(), getTestimonials(), getPosts()]);
-  const [featured, ...others] = [...courses].sort((a, b) => Number(!!b.popular) - Number(!!a.popular));
 
   return (
     <>
@@ -58,7 +58,7 @@ export default async function HomePage() {
               Pass ACCA SBL <span className="italic text-accent">with clarity,</span> not guesswork.
             </h1>
             <p className="rise rise-2 mt-7 max-w-lg text-lg leading-relaxed text-muted">
-              Online classes for SBL, SBR and APM by {site.tutor}. Learn what the examiner wants, then practise until it shows in every answer.
+              ACCA SBL classes by {site.tutor}, ACCA Affiliate. Learn what the examiner wants, then practise until it shows in every answer.
             </p>
             <div className="rise rise-3 mt-10 flex flex-wrap items-center gap-3">
               <ButtonLink href="/courses">
@@ -103,75 +103,14 @@ export default async function HomePage() {
       <Section>
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="Courses" title="Pick the support you need" intro="Full courses for each paper, or get your mock marked on its own." />
+            <SectionHeading eyebrow="SBL courses" title="Pick the support you need" intro="The complete course, focused question practice, or just the mocks. Every option is built around the pre-seen." />
             <ButtonLink href="/courses" variant="ghost">All courses →</ButtonLink>
           </div>
 
-          {/* Featured course: wide card, text left / included panel right */}
-          <div
-            className="reveal relative mt-14 grid overflow-hidden rounded-[2rem] bg-foreground text-background lg:grid-cols-[1.15fr_1fr]"
-            style={{ backgroundImage: "radial-gradient(60% 80% at 100% 100%, rgba(31,77,58,0.55), transparent 70%)" }}
-          >
-            <div className="flex flex-col p-8 sm:p-12">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#8fd1b0] px-3 py-1 text-xs font-medium text-foreground">Most popular</span>
-                <span className="rounded-full border border-background/20 px-3 py-1 text-xs text-background/80">
-                  ACCA {featured.paper}
-                </span>
-              </div>
-              <h3 className="font-display mt-8 text-5xl leading-none sm:text-6xl">{featured.title}</h3>
-              <p className="mt-5 max-w-md text-lg leading-relaxed text-background/70">{featured.summary}</p>
-
-              <dl className="mt-8 grid max-w-md grid-cols-3 gap-4 border-y border-background/15 py-5 text-sm">
-                <div>
-                  <dt className="text-background/50">Duration</dt>
-                  <dd className="mt-1 font-medium">{featured.duration}</dd>
-                </div>
-                <div>
-                  <dt className="text-background/50">Format</dt>
-                  <dd className="mt-1 font-medium">{featured.format}</dd>
-                </div>
-                <div>
-                  <dt className="text-background/50">Fee</dt>
-                  <dd className="mt-1 font-medium [&_span]:text-background">
-                    <PriceLabel course={featured} />
-                  </dd>
-                </div>
-              </dl>
-
-              <div className="mt-8 flex flex-wrap gap-3 lg:mt-auto lg:pt-10">
-                <ButtonLink href={`/courses/${featured.slug}`} className="bg-background text-foreground hover:bg-[#8fd1b0] hover:text-foreground">
-                  View course <span aria-hidden>→</span>
-                </ButtonLink>
-                <a
-                  href={whatsappLink(site.whatsapp, `Hi Dileep, I'm interested in the ${featured.title}.`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={buttonClass("secondary", "border-background/25 bg-transparent text-background hover:border-background")}
-                >
-                  Ask a question
-                </a>
-              </div>
-            </div>
-
-            <div className="m-3 rounded-[1.5rem] border border-background/10 bg-background/[0.04] p-7 sm:m-4 sm:p-9">
-              <p className="text-xs uppercase tracking-[0.18em] text-[#8fd1b0]">What’s included</p>
-              <ul className="mt-6 divide-y divide-background/10">
-                {featured.includes.map((item, i) => (
-                  <li key={item} className="flex gap-4 py-3.5 text-[15px] leading-snug text-background/85 first:pt-0 last:pb-0">
-                    <span className="font-mono text-xs leading-6 text-[#8fd1b0]">{String(i + 1).padStart(2, "0")}</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Remaining courses: even row */}
-          <div className={`mt-5 grid gap-5 md:grid-cols-2 ${others.length >= 3 ? "lg:grid-cols-3" : ""}`}>
-            {others.map((c) => (
-              <div key={c.slug} className="reveal [&>a]:h-full">
-                <CourseCard course={c} />
+          <div className="mt-14 grid gap-5 lg:grid-cols-3 lg:items-stretch">
+            {courses.map((c) => (
+              <div key={c.slug} className="reveal">
+                <PricingCard course={c} whatsappHref={whatsappLink(site.whatsapp, `Hi Dileep, I'm interested in the ${c.title}.`)} />
               </div>
             ))}
           </div>
@@ -224,21 +163,27 @@ export default async function HomePage() {
               <span className="font-display absolute inset-0 flex items-center justify-center text-[7rem] text-accent/25 sm:text-[9rem]">DC</span>
             </div>
             <div className="absolute -bottom-6 right-4 rounded-2xl sm:-right-4 border border-line bg-background px-5 py-4 shadow-lg">
-              <p className="font-display text-3xl">SBL</p>
-              <p className="text-xs text-muted">specialist tutor</p>
+              <p className="font-display text-3xl">10+</p>
+              <p className="text-xs text-muted">universities taught</p>
             </div>
           </div>
           <div className="reveal">
             <Eyebrow>Your tutor</Eyebrow>
-            <blockquote className="font-display mt-5 text-4xl leading-[1.12] sm:text-5xl">
-              “Exam success doesn’t come from knowledge alone. It comes from knowing how to <span className="italic text-accent">apply it in writing.</span>”
-            </blockquote>
+            <h2 className="font-display mt-5 text-4xl leading-[1.12] sm:text-5xl">
+              Hi, I’m Dileep. <span className="italic text-accent">I’ve been where you are.</span>
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+              I’m an ACCA Affiliate with 2 years of teaching experience. I’ve taught in 10+ universities in Bengaluru, with batches of 10 to 80 students. Having been through the student phase myself, I understand precisely where students make mistakes. Let me help you on your ACCA exam success journey.
+            </p>
             <p className="mt-6 font-medium">{site.tutor}</p>
-            <p className="text-sm text-muted">Founder, Finance Terrain · ACCA SBL, SBR & APM tutor</p>
+            <p className="text-sm text-muted">Founder, Finance Terrain · ACCA Affiliate · SBL tutor</p>
             <ButtonLink href="/about" variant="secondary" className="mt-8">More about Dileep</ButtonLink>
           </div>
         </Container>
       </Section>
+
+      {/* ───────── Socials (YouTube + Instagram, managed in Admin → Settings) ───────── */}
+      <SocialsSection />
 
       {/* ───────── Testimonials (marquee) ───────── */}
       <Section className="overflow-hidden bg-subtle">
@@ -301,11 +246,11 @@ export default async function HomePage() {
         <div className="relative overflow-hidden rounded-[2.5rem] bg-foreground px-6 py-20 text-center text-background sm:px-16">
           <div className="absolute -left-20 -top-20 size-72 rounded-full bg-accent opacity-50 blur-3xl" aria-hidden />
           <div className="absolute -bottom-24 -right-10 size-72 rounded-full bg-accent opacity-30 blur-3xl" aria-hidden />
-          <p className="relative text-xs uppercase tracking-[0.18em] text-[#8fd1b0]">Next sitting</p>
+          <p className="relative text-xs uppercase tracking-[0.18em] text-accent-bright">Next sitting</p>
           <h2 className="font-display relative mx-auto mt-5 max-w-2xl text-5xl leading-[1.05] sm:text-6xl">
             Sitting SBL in March or June 2027?
           </h2>
-          <p className="relative mx-auto mt-5 max-w-lg text-background/70">Tell Dileep where you are in your preparation and get a plan that fits.</p>
+          <p className="relative mx-auto mt-5 max-w-lg text-background/70">Tell Dileep where you are in your preparation and he’ll suggest the right option: full course, question practice or mocks.</p>
           <div className="relative mt-10 flex flex-wrap justify-center gap-3">
             <ButtonLink href="/contact" className="bg-background text-foreground hover:bg-accent-soft hover:text-foreground">Send an enquiry</ButtonLink>
             <a href={whatsappLink(site.whatsapp)} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary", "border-background/30 bg-transparent text-background hover:border-background")}>

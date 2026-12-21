@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
-import { getCourses } from "@/lib/data";
-import { CourseCard } from "@/components/cards";
+import { getCourses, getSite } from "@/lib/data";
+import { whatsappLink } from "@/lib/site";
+import { PricingCard } from "@/components/cards";
 import { Container, PageHeader, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "ACCA Courses: SBL, SBR, APM",
-  description: "Online ACCA courses for SBL, SBR and APM with marked homework, mock exams, 1:1 Zoom feedback and instalment options.",
+  title: "ACCA SBL Courses: Full Course, Question Practice & Mocks",
+  description:
+    "ACCA SBL online courses by Dileep Chandra Nagiri: the SBL Full Course, SBL Question Practice and SBL Mocks with pre-seen analysis and 1:1 Zoom review.",
 };
 
 export default async function CoursesPage() {
-  const courses = await getCourses();
+  const [site, courses] = await Promise.all([getSite(), getCourses()]);
   return (
     <>
       <PageHeader
-        eyebrow="Courses"
-        title="ACCA courses for SBL, SBR and APM"
-        intro="Every course is exam-focused: learn the concepts, practise real questions, get your answers marked, and review your mocks 1:1."
+        eyebrow="SBL courses"
+        title="Three ways to prepare for SBL"
+        intro="Go all in with the full course, sharpen your answers with question practice, or just take the mocks. Every option is built around the pre-seen."
       />
       <Section>
-        <Container className="grid gap-5 md:grid-cols-2">
+        <Container className="grid gap-5 lg:grid-cols-3">
           {courses.map((c) => (
-            <CourseCard key={c.slug} course={c} />
+            <PricingCard key={c.slug} course={c} whatsappHref={whatsappLink(site.whatsapp, `Hi Dileep, I'm interested in the ${c.title}.`)} />
           ))}
         </Container>
       </Section>

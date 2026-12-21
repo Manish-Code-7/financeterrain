@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AdminNav } from "@/components/admin/nav";
+import { LogoMark } from "@/components/logo-mark";
 import { logout } from "../login/actions";
 
 export const metadata: Metadata = {
@@ -12,8 +13,9 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="flex min-h-screen flex-1 bg-subtle">
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-line bg-background px-3 py-5 md:flex">
-        <a href="/" target="_blank" className="px-3 text-base font-semibold tracking-tight">
-          Finance<span className="text-accent"> Terrain</span>
+        <a href="/" target="_blank" className="flex items-center gap-2 px-3 text-base font-semibold tracking-tight">
+          <LogoMark className="size-7" />
+          <span>Finance<span className="text-accent"> Terrain</span></span>
         </a>
         <p className="px-3 text-xs text-muted">Admin panel</p>
         <Suspense fallback={<div className="mt-8 h-64" />}>

@@ -1,4 +1,4 @@
-// Temporary content source. Phase 2 replaces this with the Course table edited from /admin.
+// Seed content for the Course table (edited from /admin afterwards). Source: Dileep's brief, Dec 2026.
 
 export type InstallmentPlan = {
   name: string;
@@ -18,6 +18,10 @@ export type Course = {
   popular?: boolean;
   sittings: string[];
   includes: string[];
+  /** What the course is made of, shown as "Lectures + Homework + …". */
+  components: string[];
+  /** Picture URLs shown on the course page. */
+  images: string[];
   structure: { title: string; body: string }[];
   faqs: { q: string; a: string }[];
 };
@@ -28,135 +32,89 @@ export const courses: Course[] = [
     paper: "SBL",
     title: "SBL Full Course",
     summary:
-      "Every SBL concept, taught with examples and solved questions, plus marked homework, two marked mocks and 1:1 Zoom feedback.",
+      "The complete SBL preparation: concept lectures, marked homework, past paper practice, revision and mocks, all built around the pre-seen.",
     duration: "3 months",
-    format: "Live & recorded",
-    price: null,
+    format: "Live + recorded",
+    price: 18000,
     installmentPlans: [],
     popular: true,
     sittings: ["March 2027", "June 2027"],
+    components: ["Lectures", "Homework", "Past paper practice", "Revision", "Mocks"],
+    images: [],
     includes: [
-      "Recorded videos covering every SBL concept, explained with pictures and examples",
-      "10+ questions solved by Dileep, focusing on time management, structure and relevance",
-      "10+ homework questions with detailed written feedback",
-      "2 full mock exams with detailed feedback",
-      "1:1 Zoom session on each mock to go over what to improve",
-      "24/7 WhatsApp support",
+      "Pre-seen analysis + a mock based on it",
+      "Concept lectures, live & recorded",
+      "Marked homework with feedback",
+      "Past paper practice & full revision",
+      "Mocks with 1:1 Zoom review",
+      "Questions solved by Dileep",
+      "WhatsApp doubt support",
     ],
     structure: [
-      {
-        title: "Learn",
-        body: "Work through short, picture-based concept videos at your own pace on the learning platform.",
-      },
-      {
-        title: "Practise",
-        body: "Watch Dileep solve real exam questions, then attempt homework questions and get them marked.",
-      },
-      {
-        title: "Mock & review",
-        body: "Sit two full mocks under exam conditions and review each one 1:1 over Zoom.",
-      },
+      { title: "Lectures", body: "Learn every SBL concept with examples, live and recorded so you can revisit any topic." },
+      { title: "Homework & past papers", body: "Write answers to homework and past paper questions and get them marked." },
+      { title: "Pre-seen, revision & mocks", body: "Analyse the pre-seen, revise the whole syllabus and sit mocks based on it, reviewed 1:1." },
     ],
     faqs: [
-      {
-        q: "Where are the lessons hosted?",
-        a: "All lessons and materials are on the Finance Terrain learning platform. You get access right after you enrol.",
-      },
-      {
-        q: "Can I pay in instalments?",
-        a: "Yes. Choose an instalment plan at checkout and pay the rest through secure payment links on set dates.",
-      },
-      {
-        q: "What if I have a doubt at midnight?",
-        a: "Send it on WhatsApp. Support runs 24/7 throughout the course.",
-      },
+      { q: "Where are the lessons hosted?", a: "Lessons and materials are on the Finance Terrain learning platform. You get access as soon as you enrol." },
+      { q: "Is it live or recorded?", a: "Both. Join live, and every session is recorded so you can rewatch it any time." },
+      { q: "How do I ask doubts?", a: "Message Dileep on WhatsApp at any point during the course." },
     ],
   },
   {
-    slug: "sbr-full-course",
-    paper: "SBR",
-    title: "SBR Full Course",
-    summary: "SBR lectures, marked assignments and mock exams, with an exam-focused approach to answer writing.",
-    duration: "3 months",
-    format: "Live & recorded",
-    price: null,
+    slug: "sbl-question-practice",
+    paper: "SBL",
+    title: "SBL Question Practice",
+    summary:
+      "Already know the concepts? Turn them into marks with homework questions, live past paper practice, pre-seen analysis and a marked mock.",
+    duration: "",
+    format: "Live",
+    price: 9000,
     installmentPlans: [],
     sittings: ["March 2027", "June 2027"],
-    includes: [
-      "Recorded lecture videos for the whole syllabus",
-      "Assignments with tutor feedback",
-      "Mock exams with detailed feedback",
-      "24/7 WhatsApp support",
-    ],
+    components: ["Homework questions", "Past paper practice (live)", "Mock exam"],
+    images: [],
+    includes: ["4 homework questions", "6 past papers practised live", "1 mock exam", "Pre-seen analysis"],
     structure: [
-      { title: "Learn", body: "Lecture videos covering the full SBR syllabus." },
-      { title: "Practise", body: "Assignments marked with written feedback." },
-      { title: "Mock", body: "Mock exams with detailed feedback before the real exam." },
+      { title: "Homework", body: "Attempt 4 exam-style homework questions and get detailed feedback." },
+      { title: "Live past papers", body: "Work through 6 past papers live with Dileep, focusing on structure and timing." },
+      { title: "Pre-seen & mock", body: "Analyse the pre-seen, then sit a mock exam based on it." },
     ],
     faqs: [
-      {
-        q: "Can I pay in instalments?",
-        a: "Yes. Choose an instalment plan at checkout.",
-      },
+      { q: "Who is this for?", a: "Students who have studied the SBL concepts and want focused practice on writing answers that score." },
+      { q: "How do I ask doubts?", a: "Message Dileep on WhatsApp." },
     ],
   },
   {
-    slug: "apm-full-course",
-    paper: "APM",
-    title: "APM Full Course",
-    summary: "Recorded videos for every chapter, recorded question practice, marked homework, final-week revision and two marked mocks.",
-    duration: "3 months",
-    format: "Live & recorded",
-    price: null,
+    slug: "sbl-mocks",
+    paper: "SBL",
+    title: "SBL Mocks",
+    summary:
+      "A live pre-seen analysis class plus two mock exams based on it, each reviewed with you 1:1 on Zoom with detailed feedback.",
+    duration: "",
+    format: "Live + 1:1 Zoom",
+    price: 2000,
     installmentPlans: [],
     sittings: ["March 2027", "June 2027"],
+    components: ["Pre-seen analysis", "2 mock exams"],
+    images: [],
     includes: [
-      "Recorded videos for every chapter",
-      "Recorded question-practice videos",
-      "10 homework questions with tutor feedback",
-      "Whole-syllabus revision in the final week",
-      "2 mock exams with detailed feedback",
+      "Live pre-seen analysis class",
+      "2 mock exams based on the pre-seen",
+      "Live 1:1 Zoom mock review",
+      "Detailed feedback on what to improve",
     ],
     structure: [
-      { title: "Learn", body: "Chapter-by-chapter recorded lessons." },
-      { title: "Practise", body: "Question practice videos and 10 marked homework questions." },
-      { title: "Revise & mock", body: "Final-week revision and two marked mocks." },
+      { title: "Pre-seen class", body: "Attend a live class that breaks down the pre-seen material." },
+      { title: "Sit the mocks", body: "Write two mock exams based on the pre-seen under exam conditions." },
+      { title: "1:1 review", body: "Go through your script with Dileep on Zoom and get detailed feedback." },
     ],
     faqs: [
-      {
-        q: "Can I pay in instalments?",
-        a: "Yes. Choose an instalment plan at checkout.",
-      },
+      { q: "Do I need to take the full course first?", a: "No. The mocks are open to every SBL student preparing for the sitting." },
+      { q: "How is my mock reviewed?", a: "Your script is marked in detail, then you go through it together on a live 1:1 Zoom call." },
     ],
-  },
-  {
-    slug: "mock-evaluation",
-    paper: "Mock",
-    title: "Mock & Past Paper Evaluation",
-    summary: "Send your SBL, SBR or APM mock or past paper. Get it marked line by line, then go through it 1:1.",
-    duration: "Per paper",
-    format: "Marking + 1:1 review",
-    price: null,
-    installmentPlans: [],
-    sittings: ["Any sitting"],
-    includes: [
-      "Detailed marking of your answer script",
-      "Precise list of weak areas and how to fix them",
-      "Professional skills feedback",
-      "1:1 review call",
-    ],
-    structure: [
-      { title: "Submit", body: "Write the paper under timed conditions and send your script." },
-      { title: "Marked", body: "Get your script back with marks and detailed comments." },
-      { title: "Review", body: "Go through it together on a 1:1 call." },
-    ],
-    faqs: [],
   },
 ];
-
-export function getCourse(slug: string) {
-  return courses.find((c) => c.slug === slug);
-}
 
 export function formatINR(amount: number) {
   return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount);

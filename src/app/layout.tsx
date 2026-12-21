@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${site.name} · ACCA SBL, SBR & APM classes by ${site.tutor}`,
+    default: `${site.name} · ACCA SBL classes by ${site.tutor}`,
     template: `%s · ${site.name}`,
   },
   description: site.description,

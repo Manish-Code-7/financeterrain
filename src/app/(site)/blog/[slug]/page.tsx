@@ -66,7 +66,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         <div className="mt-16 rounded-3xl bg-subtle p-8">
           <p className="text-lg font-semibold">Want feedback on your own answers?</p>
           <p className="mt-2 text-muted">Get a mock or past paper marked, with a 1:1 review of where your marks went.</p>
-          <ButtonLink href="/mock-evaluation" className="mt-6">Mock evaluation</ButtonLink>
+          <ButtonLink href="/courses/sbl-mocks" className="mt-6">SBL Mocks</ButtonLink>
         </div>
       </Container>
     </article>

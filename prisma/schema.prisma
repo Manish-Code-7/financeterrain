@@ -67,6 +67,8 @@ model Course {
   price            Int? // rupees; null = "Enquire for fees"
   sittings         String[]
   includes         String[]
+  components       String[]          @default([]) // e.g. ["Lectures", "Homework", "Past paper practice"]
+  images           String[]          @default([]) // picture URLs shown on the course page
   structure        Json // [{title, body}]
   faqs             Json // [{q, a}]
   popular          Boolean           @default(false)

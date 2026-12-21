@@ -7,14 +7,14 @@ export function HeroVisual() {
       <div className="absolute inset-x-6 -top-4 bottom-6 rotate-3 rounded-3xl border border-line bg-subtle" />
 
       {/* Answer script */}
-      <div className="relative rounded-3xl border border-line bg-background p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.25)] sm:p-7">
+      <div className="relative rounded-3xl border border-line bg-background p-6 shadow-[0_30px_60px_-30px_rgba(3,43,58,0.28)] sm:p-7">
         <div className="flex items-center justify-between text-xs text-muted">
           <span className="font-mono">SBL · Mock 2 · Task 3</span>
           <span className="rounded-full bg-accent-soft px-2.5 py-1 font-medium text-accent">Marked</span>
         </div>
         <p className="font-display mt-5 text-2xl leading-tight">Briefing paper: evaluate the differentiation strategy</p>
 
-        <div className="mt-5 space-y-3 text-[13px] leading-relaxed text-[#3a3a3a]">
+        <div className="mt-5 space-y-3 text-[13px] leading-relaxed text-[#23404b]">
           <p>
             <mark className="rounded bg-accent-soft px-1 text-foreground">Revenue fell 10% (500k → 450k)</mark> while product
             returns rose to 2%, suggesting faulty products reached customers…

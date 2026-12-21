@@ -16,15 +16,15 @@ export type SiteSettings = {
 
 export const siteDefaults: SiteSettings = {
   name: "Finance Terrain",
-  tutor: "Dileep Chandra",
+  tutor: "Dileep Chandra Nagiri",
   description:
-    "Online ACCA classes for SBL, SBR and APM by Dileep Chandra. Exam-focused tuition, marked mocks, 1:1 Zoom feedback and 24/7 WhatsApp support.",
+    "Online ACCA SBL classes by Dileep Chandra Nagiri, ACCA Affiliate: full course, question practice and mocks built around the pre-seen, with 1:1 Zoom feedback.",
   email: "chandradileep623@gmail.com",
   phone: "+91 89198 10267",
   whatsapp: "918919810267",
   address: "Nagarabhavi, Bengaluru, Karnataka 560072, India",
   instagram: "https://www.instagram.com/finance.terrain/",
-  youtube: "",
+  youtube: "https://www.youtube.com/@dileep2026acca",
   enrollmentBadge: "Now enrolling · March 2027",
   lmsUrl: "",
 };
@@ -52,7 +52,7 @@ export function whatsappLink(number: string, message = "Hi Dileep, I'd like to k
 
 export const nav = [
   { href: "/courses", label: "Courses" },
-  { href: "/mock-evaluation", label: "Mock Evaluation" },
+  { href: "/courses/sbl-mocks", label: "SBL Mocks" },
   { href: "/results", label: "Results" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },

@@ -15,6 +15,8 @@ type Values = {
   price: string;
   sittings: string;
   includes: string;
+  components: string;
+  images: string;
   structure: string;
   faqs: string;
   plans: string;
@@ -52,6 +54,16 @@ export function CourseForm({ values: v }: { values: Values }) {
               <input name="sittings" defaultValue={v.sittings} className={inputClass} />
             </Field>
           </div>
+        </Card>
+
+        <Card>
+          <CardHeader title="Course is made of" description="Shown as “Lectures + Homework + …”. Comma separated." />
+          <div className="p-5"><input name="components" defaultValue={v.components} placeholder="Lectures, Homework, Past paper practice, Revision, Mocks" className={inputClass} /></div>
+        </Card>
+
+        <Card>
+          <CardHeader title="Pictures" description="One image URL per line (e.g. class photos, notes, marked scripts). Shown on the course page." />
+          <div className="p-5"><textarea name="images" rows={3} defaultValue={v.images} placeholder="https://…/class-photo.jpg" className={`${inputClass} font-mono text-[13px]`} /></div>
         </Card>
 
         <Card>

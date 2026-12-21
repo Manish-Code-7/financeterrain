@@ -5,6 +5,7 @@ import { z } from "zod";
 import { FULL_ACCESS, requireUser } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { TAGS } from "@/lib/data";
+import { instagramCode, youtubeId } from "@/lib/socials";
 
 export type SettingsState = { error?: string; savedAt?: number };
 
@@ -49,6 +50,21 @@ export async function saveTracking(_prev: SettingsState, formData: FormData): Pr
   // An empty token field means "keep the saved token" (the token is never sent back to the browser).
   const value = { ...parsed.data, metaCapiToken: parsed.data.metaCapiToken || prev.metaCapiToken || "" };
   await db.setting.upsert({ where: { key: "tracking" }, update: { value }, create: { key: "tracking", value } });
+  updateTag(TAGS.settings);
+  return { savedAt: Date.now() };
+}
+
+export async function saveSocials(_prev: SettingsState, formData: FormData): Promise<SettingsState> {
+  await requireUser(FULL_ACCESS);
+  const list = (name: string) => formData.getAll(name).map((v) => String(v).trim()).filter(Boolean).slice(0, 3);
+  const youtube = list("youtube");
+  const instagram = list("instagram");
+  const badYt = youtube.find((u) => !youtubeId(u));
+  if (badYt) return { error: `Not a YouTube video link: ${badYt.slice(0, 60)}` };
+  const badIg = instagram.find((u) => !instagramCode(u));
+  if (badIg) return { error: `Not an Instagram post or reel link: ${badIg.slice(0, 60)}` };
+  const value = { youtube, instagram };
+  await db.setting.upsert({ where: { key: "socials" }, update: { value }, create: { key: "socials", value } });
   updateTag(TAGS.settings);
   return { savedAt: Date.now() };
 }

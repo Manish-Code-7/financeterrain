@@ -36,6 +36,8 @@ export default async function EditCoursePage({ params }: PageProps<"/admin/cours
           price: course?.price?.toString() ?? "",
           sittings: course?.sittings.join(", ") ?? "March 2027, June 2027",
           includes: course?.includes.join("\n") ?? "",
+          components: course?.components.join(", ") ?? "",
+          images: course?.images.join("\n") ?? "",
           structure: blocksToText(structure.map((s) => ({ a: s.title, b: s.body }))),
           faqs: blocksToText(faqs.map((f) => ({ a: f.q, b: f.a }))),
           plans: plansToText((course?.installmentPlans ?? []).map((p) => ({ name: p.name, parts: p.parts as PlanInput["parts"] }))),

@@ -22,6 +22,8 @@ const CourseInput = z.object({
   price: z.string().trim().regex(/^\d*$/, "Price must be a whole number in rupees (or empty)"),
   sittings: z.string().max(300),
   includes: z.string().max(4000),
+  components: z.string().max(400).default(""),
+  images: z.string().max(4000).default(""),
   structure: z.string().max(4000),
   faqs: z.string().max(8000),
   plans: z.string().max(2000),
@@ -44,6 +46,8 @@ export async function saveCourse(_prev: CourseFormState, formData: FormData): Pr
     if (price != null && total < price) return { error: `"${p.name}" adds up to ₹${total}, less than the course fee ₹${price}.` };
   }
   if (plans.length > 0 && price == null) return { error: "Set a course fee before adding instalment plans." };
+  const badImage = d.images.split("\n").map((s) => s.trim()).filter(Boolean).find((u) => !/^(https:\/\/|\/)/.test(u));
+  if (badImage) return { error: `Picture URLs must start with https:// or / (check "${badImage.slice(0, 60)}")` };
 
   const slug = slugify(d.slug || d.title);
   const clash = await db.course.findFirst({ where: { slug, NOT: d.id ? { id: d.id } : undefined }, select: { id: true } });
@@ -59,6 +63,8 @@ export async function saveCourse(_prev: CourseFormState, formData: FormData): Pr
     price,
     sittings: d.sittings.split(",").map((s) => s.trim()).filter(Boolean),
     includes: d.includes.split("\n").map((s) => s.trim()).filter(Boolean),
+    components: d.components.split(",").map((s) => s.trim()).filter(Boolean),
+    images: d.images.split("\n").map((s) => s.trim()).filter(Boolean),
     structure: textToBlocks(d.structure).map((x) => ({ title: x.a, body: x.b })),
     faqs: textToBlocks(d.faqs).map((x) => ({ q: x.a, a: x.b })),
     sortOrder: d.sortOrder,

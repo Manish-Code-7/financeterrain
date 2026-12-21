@@ -3,12 +3,16 @@ import { nav, whatsappLink } from "@/lib/site";
 import { getSite } from "@/lib/data";
 import { Container, buttonClass } from "./ui";
 import { MobileMenu } from "./mobile-menu";
+import { LogoMark } from "./logo-mark";
 
 export function Logo() {
-  // Text wordmark until Dileep sends the logo files.
+  // Mark + wordmark. Placeholder until Dileep sends the final logo files.
   return (
-    <Link href="/" className="text-base font-semibold tracking-tight">
-      Finance<span className="text-accent"> Terrain</span>
+    <Link href="/" className="flex items-center gap-2.5 text-[17px] font-semibold tracking-tight" aria-label="Finance Terrain home">
+      <LogoMark />
+      <span>
+        Finance<span className="text-accent"> Terrain</span>
+      </span>
     </Link>
   );
 }

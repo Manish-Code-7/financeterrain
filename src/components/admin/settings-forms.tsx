@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { saveSiteSettings, saveTracking, type SettingsState } from "@/app/admin/(panel)/settings/actions";
+import { saveSiteSettings, saveTracking, saveSocials, type SettingsState } from "@/app/admin/(panel)/settings/actions";
 import type { SiteSettings } from "@/lib/site";
 import { Button, Card, CardHeader, Field, inputClass } from "./ui";
 
@@ -57,6 +57,34 @@ export function TrackingForm({ values: v, hasCapiToken }: { values: { metaPixelI
           Pixel and CAPI events (PageView, ViewContent, Lead, Purchase) switch on in the tracking phase. Saving IDs now is safe; nothing loads on the site yet.
         </p>
         <div className="flex items-center gap-4">
+          <Button disabled={pending}>{pending ? "Saving…" : "Save"}</Button>
+          <Status state={state} />
+        </div>
+      </form>
+    </Card>
+  );
+}
+
+export function SocialsForm({ values: v }: { values: { youtube: string[]; instagram: string[] } }) {
+  const [state, action, pending] = useActionState<SettingsState, FormData>(saveSocials, {});
+  const slots = (arr: string[]) => [0, 1, 2].map((i) => arr[i] ?? "");
+  return (
+    <Card className="h-fit lg:col-span-2">
+      <CardHeader title="Socials section" description="The YouTube videos and Instagram reels shown on the home page. Paste up to 3 links each; leave a box empty to skip it." />
+      <form action={action} className="grid gap-6 p-5 md:grid-cols-2">
+        <div className="space-y-3">
+          <p className="text-sm font-medium">YouTube videos</p>
+          {slots(v.youtube).map((u, i) => (
+            <input key={`yt${i}`} name="youtube" defaultValue={u} placeholder={`https://www.youtube.com/watch?v=… (video ${i + 1})`} className={inputClass} />
+          ))}
+        </div>
+        <div className="space-y-3">
+          <p className="text-sm font-medium">Instagram reels / posts</p>
+          {slots(v.instagram).map((u, i) => (
+            <input key={`ig${i}`} name="instagram" defaultValue={u} placeholder={`https://www.instagram.com/reel/… (reel ${i + 1})`} className={inputClass} />
+          ))}
+        </div>
+        <div className="flex items-center gap-4 md:col-span-2">
           <Button disabled={pending}>{pending ? "Saving…" : "Save"}</Button>
           <Status state={state} />
         </div>

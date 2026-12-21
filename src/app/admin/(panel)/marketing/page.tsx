@@ -23,7 +23,7 @@ export default async function MarketingPage() {
   const leadsByCampaign = new Map(leadCounts.map((r) => [r.lastUtmCampaign, r._count._all]));
 
   const destinations = [
-    { group: "Pages", items: [["/", "Home"], ["/courses", "All courses"], ["/mock-evaluation", "Mock evaluation"], ["/contact", "Contact"], ["/results", "Results"], ["/blog", "Blog"]] },
+    { group: "Pages", items: [["/", "Home"], ["/courses", "All courses"], ["/contact", "Contact"], ["/results", "Results"], ["/blog", "Blog"]] },
     { group: "Courses", items: courses.map((c) => [`/courses/${c.slug}`, c.title]) },
     { group: "Blog posts", items: posts.map((p) => [`/blog/${p.slug}`, p.title]) },
   ] as { group: string; items: [string, string][] }[];

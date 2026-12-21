@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { formatINR } from "@/content/courses";
 import { getCourse, getCourses, getSite, getTestimonials } from "@/lib/data";
 import { siteUrl, whatsappLink } from "@/lib/site";
-import { PriceLabel, TestimonialCard } from "@/components/cards";
+import { CourseComponents, PriceLabel, TestimonialCard } from "@/components/cards";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { CheckList, Container, Eyebrow, Section, SectionHeading, buttonClass } from "@/components/ui";
 
@@ -43,11 +43,16 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
           <div>
             <Eyebrow>{course.paper === "Mock" ? "Evaluation" : `ACCA ${course.paper}`}</Eyebrow>
             <h1 className="font-display rise mt-4 text-5xl leading-[1.02] sm:text-6xl">{course.title}</h1>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{course.summary}</p>
+            {course.components.length > 0 && (
+              <div className="mt-6">
+                <CourseComponents items={course.components} />
+              </div>
+            )}
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{course.summary}</p>
             <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-4 text-sm">
-              <Meta label="Duration" value={course.duration} />
-              <Meta label="Format" value={course.format} />
-              <Meta label="Sittings" value={course.sittings.join(", ")} />
+              {course.duration && <Meta label="Duration" value={course.duration} />}
+              {course.format && <Meta label="Format" value={course.format} />}
+              {course.sittings.length > 0 && <Meta label="Sittings" value={course.sittings.join(", ")} />}
               <Meta label="Language" value="English" />
             </dl>
           </div>
@@ -81,38 +86,43 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                 Ask on WhatsApp
               </a>
             </div>
-            <p className="mt-4 text-xs leading-relaxed text-muted">Pay in full or in instalments. Secure payments by Razorpay.</p>
+            <p className="mt-4 text-xs leading-relaxed text-muted">
+              {course.installmentPlans.length > 0 ? "Pay in full or in instalments. " : ""}Questions before you enrol? Message Dileep on WhatsApp.
+            </p>
           </aside>
         </Container>
       </div>
 
+      {/* What's included + pictures (per Dileep's layout) */}
       <Section>
-        <Container className="grid gap-16 lg:grid-cols-2">
+        <Container className="grid items-start gap-12 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <h2 className="font-display text-4xl">What’s included</h2>
             <div className="mt-6">
               <CheckList items={course.includes} />
             </div>
           </div>
-          <div>
-            <h2 className="font-display text-4xl">How it works</h2>
-            <ol className="mt-6 space-y-6">
-              {course.structure.map((s, i) => (
-                <li key={s.title} className="flex gap-5">
-                  <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <p className="font-medium">{s.title}</p>
-                    <p className="mt-1 leading-relaxed text-muted">{s.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <CoursePictures title={course.title} images={course.images} components={course.components} />
+        </Container>
+      </Section>
+
+      <Section className="bg-subtle">
+        <Container>
+          <SectionHeading eyebrow="How it works" title="Your path through the course" />
+          <ol className="mt-12 grid gap-5 md:grid-cols-3">
+            {course.structure.map((s, i) => (
+              <li key={s.title} className="reveal rounded-3xl border border-line bg-background p-7">
+                <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <p className="mt-4 text-lg font-semibold">{s.title}</p>
+                <p className="mt-2 leading-relaxed text-muted">{s.body}</p>
+              </li>
+            ))}
+          </ol>
         </Container>
       </Section>
 
       {related.length > 0 && (
-        <Section className="bg-subtle">
+        <Section>
           <Container>
             <SectionHeading eyebrow="Students" title="From students who took this course" />
             <div className="mt-10 grid gap-5 md:grid-cols-2">
@@ -160,6 +170,45 @@ function Meta({ label, value }: { label: string; value: string }) {
     <div>
       <dt className="text-muted">{label}</dt>
       <dd className="mt-0.5 font-medium">{value}</dd>
+    </div>
+  );
+}
+
+/** Picture area: Dileep's photos when added in the admin, otherwise a branded panel of the course parts. */
+function CoursePictures({ title, images, components }: { title: string; images: string[]; components: string[] }) {
+  if (images.length > 0) {
+    const [first, ...rest] = images;
+    return (
+      <div className="grid gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element -- admin-managed remote images */}
+        <img src={first} alt={title} className="aspect-[4/3] w-full rounded-[2rem] object-cover" />
+        {rest.length > 0 && (
+          <div className="grid grid-cols-3 gap-3">
+            {rest.slice(0, 3).map((src, i) => (
+              // eslint-disable-next-line @next/next/no-img-element -- admin-managed remote images
+              <img key={src} src={src} alt={`${title} ${i + 2}`} loading="lazy" className="aspect-square w-full rounded-2xl object-cover" />
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
+  return (
+    <div
+      className="relative overflow-hidden rounded-[2rem] bg-foreground p-8 text-background sm:p-10"
+      style={{ backgroundImage: "radial-gradient(70% 70% at 100% 0%, rgba(0,100,148,0.6), transparent 70%)" }}
+      aria-label={`${title} at a glance`}
+    >
+      <p className="text-xs uppercase tracking-[0.18em] text-accent-bright">At a glance</p>
+      <p className="font-display mt-4 text-3xl leading-tight sm:text-4xl">{title}</p>
+      <ol className="mt-8 space-y-3">
+        {components.map((c, i) => (
+          <li key={c} className="flex items-center gap-4 rounded-2xl border border-background/10 bg-background/[0.05] px-5 py-4">
+            <span className="font-mono text-xs text-accent-bright">{String(i + 1).padStart(2, "0")}</span>
+            <span className="text-[15px]">{c}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

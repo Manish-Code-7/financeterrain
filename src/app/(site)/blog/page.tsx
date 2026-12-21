@@ -5,7 +5,7 @@ import { Container, PageHeader, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Blog: ACCA exam technique",
-  description: "Articles on ACCA SBL, SBR and APM exam technique, professional skills and answer writing.",
+  description: "Articles on ACCA SBL exam technique, the pre-seen, professional skills and answer writing.",
 };
 
 const dateFmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric" });

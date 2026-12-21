@@ -5,6 +5,7 @@ import { db } from "./db";
 import { siteDefaults, type SiteSettings, type TrackingSettings, trackingDefaults } from "./site";
 import type { Course, InstallmentPlan } from "@/content/courses";
 import type { Testimonial } from "@/content/testimonials";
+import { socialsDefaults, type SocialsSettings } from "./socials";
 
 export const TAGS = {
   courses: "courses",
@@ -37,6 +38,8 @@ function toCourse(row: CourseRow): Course {
     popular: row.popular,
     sittings: row.sittings,
     includes: row.includes,
+    components: row.components,
+    images: row.images,
     structure: (row.structure ?? []) as Course["structure"],
     faqs: (row.faqs ?? []) as Course["faqs"],
     installmentPlans: row.installmentPlans.map((p) => ({ name: p.name, parts: p.parts as InstallmentPlan["parts"] })),
@@ -131,6 +134,29 @@ export async function getSite(): Promise<SiteSettings> {
   cacheTag(TAGS.settings);
   cacheLife("days");
   return readSetting("site", siteDefaults);
+}
+
+export async function getSocials(): Promise<SocialsSettings> {
+  "use cache";
+  cacheTag(TAGS.settings);
+  cacheLife("days");
+  return readSetting("socials", socialsDefaults);
+}
+
+/** Public title of a YouTube video via oEmbed (no API key). Cached; null if YouTube is unreachable. */
+export async function getYouTubeTitle(id: string): Promise<string | null> {
+  "use cache";
+  cacheLife("days");
+  try {
+    const res = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}`, {
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { title?: string };
+    return data.title ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export async function getTracking(): Promise<TrackingSettings> {

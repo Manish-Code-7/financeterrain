@@ -6,7 +6,7 @@ import { Container, PageHeader, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Dileep Chandra about ACCA SBL, SBR and APM courses or mock evaluation.",
+  description: "Contact Dileep Chandra Nagiri about the ACCA SBL Full Course, Question Practice or SBL Mocks.",
 };
 
 export default async function ContactPage() {
