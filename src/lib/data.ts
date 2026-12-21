@@ -38,8 +38,9 @@ function toCourse(row: CourseRow): Course {
     popular: row.popular,
     sittings: row.sittings,
     includes: row.includes,
-    components: row.components,
-    images: row.images,
+    // `?? []` guards rows/cache entries read before these columns existed.
+    components: row.components ?? [],
+    images: row.images ?? [],
     structure: (row.structure ?? []) as Course["structure"],
     faqs: (row.faqs ?? []) as Course["faqs"],
     installmentPlans: row.installmentPlans.map((p) => ({ name: p.name, parts: p.parts as InstallmentPlan["parts"] })),
